@@ -1,0 +1,87 @@
+document.addEventListener("DOMContentLoaded", function () {
+    
+    // --- FEATURE 1: DYNAMIC POPULATION (RUNS ONLY ON FORM PAGE) ---
+    const majorDropdown = document.getElementById("major");
+    if (majorDropdown) {
+        fetch("/api/majors")
+            .then(response => response.json())
+            .then(data => {
+                // Wipe placeholder option entry clearing markup
+                majorDropdown.innerHTML = '<option value="">-- Choose Major --</option>';
+                // Populate entries iteratively loops
+                data.forEach(major => {
+                    let option = document.createElement("option");
+                    option.value = major.name; // Storing display string choice item
+                    option.textContent = major.name;
+                    majorDropdown.appendChild(option);
+                });
+            })
+            .catch(error => {
+                console.error("Error retrieving dropdown information records:", error);
+                majorDropdown.innerHTML = '<option value="">Error compiling choices</option>';
+            });
+    }
+
+    // --- FEATURE 2: CLIENTSIDE INTERCEPT VALIDATION ---
+    const registrationForm = document.getElementById("studentRegistrationForm");
+    if (registrationForm) {
+        registrationForm.addEventListener("submit", function (e) {
+            let inputs = registrationForm.querySelectorAll("[required]");
+            let valid = true;
+
+            inputs.forEach(input => {
+                if (!input.value.trim()) {
+                    valid = false;
+                    input.style.borderColor = "red";
+                } else {
+                    input.style.borderColor = "#ccc";
+                }
+            });
+
+            if (!valid) {
+                e.preventDefault(); // Stop submission process
+                alert("Please make sure all fields are correctly formatted and filled out.");
+            }
+        });
+    }
+
+    // --- FEATURE 3: ASYNC UPDATE ADMISSION STATUS (RUNS ON DETAILS PAGE) ---
+    const statusSelect = document.getElementById("statusSelect");
+    const asyncFeedback = document.getElementById("asyncFeedback");
+
+    if (statusSelect) {
+        statusSelect.addEventListener("change", function () {
+            const studentId = this.getAttribute("data-student-id");
+            const selectedStatus = this.value;
+
+            // Trigger standard JS Fetch payload execution logic architecture
+            fetch("/api/update-status", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    id: studentId,
+                    status: selectedStatus
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    asyncFeedback.textContent = "Saved successfully!";
+                    asyncFeedback.style.color = "green";
+                } else {
+                    asyncFeedback.textContent = "Error saving entry.";
+                    asyncFeedback.style.color = "red";
+                }
+                // Wipe notification output shortly after presentation delay runtime helper
+                setTimeout(() => { asyncFeedback.textContent = ""; }, 3000);
+            })
+            .catch(err => {
+                console.error("Async tracking execution failure notification payload:", err);
+                asyncFeedback.textContent = "Server communication failure.";
+                asyncFeedback.style.color = "red";
+            });
+        });
+    }
+});

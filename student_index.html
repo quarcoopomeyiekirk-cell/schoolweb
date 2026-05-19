@@ -1,0 +1,35 @@
+<link rel="stylesheet" href="style.css">
+<section class="index-section">
+    <h2>Registered Students Directory</h2>
+    <table class="students-table">
+        <thead>
+            <tr>
+                <th>S/N</th>
+                <th>Full Name</th>
+                <th>Email Address</th>
+                <th>Major Program</th>
+                <th>Admission Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ student.name }}</td>
+                <td>{{ student.email }}</td>
+                <td>{{ student.major }}</td>
+                <td><span class="status-badge {{ student.admission_status | lower }}">{{ student.admission_status }}</span></td>
+                <td>
+                    <a href="student_details.html" class="view-btn">View Record</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6" style="text-align: center;">No student files recorded yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+

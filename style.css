@@ -1,0 +1,202 @@
+/* Base Resets and Layout */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+body {
+    background-color: #f4f6f9;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+.container {
+    flex: 1;
+    width: 90%;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+/* Global Navbar Styling */
+.navbar {
+    background-color: #1e293b;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.navbar .logo {
+    color: #fff;
+    font-size: 24px;
+    text-decoration: none;
+    font-weight: bold;
+}
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+.nav-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+.nav-links a:hover {
+    color: #fff;
+}
+
+/* Landing Page Layout Block */
+.intro-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 60px 0;
+}
+.intro-text h1 {
+    font-size: 42px;
+    color: #0f172a;
+    margin-bottom: 15px;
+}
+.tagline {
+    font-size: 18px;
+    color: #475569;
+    margin-bottom: 30px;
+}
+.cta-btn {
+    background-color: #2563eb;
+    color: #fff;
+    padding: 12px 28px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 6px;
+    transition: background 0.3s;
+}
+.cta-btn:hover {
+    background-color: #1d4ed8;
+}
+.intro-image img {
+    max-width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Form Styles */
+.form-section {
+    max-width: 600px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+.form-section h2 { margin-bottom: 20px; color: #0f172a; }
+.form-group {
+    margin-bottom: 20px;
+}
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="number"],
+.form-group input[type="date"],
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+}
+.radio-group {
+    display: flex;
+    gap: 15px;
+}
+.submit-btn {
+    width: 100%;
+    background: #10b981;
+    color: #fff;
+    border: none;
+    padding: 12px;
+    font-weight: bold;
+    font-size: 16px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.submit-btn:hover { background: #059669; }
+
+/* Table Directory View Styles */
+.students-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    margin-top: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+.students-table th, .students-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+.students-table th { background-color: #f8fafc; color: #475569; }
+.view-btn {
+    display: inline-block;
+    padding: 6px 12px;
+    background: #3b82f6;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 14px;
+}
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+}
+.status-badge.pending { background: #fef3c7; color: #d97706; }
+.status-badge.approved { background: #d1fae5; color: #059669; }
+.status-badge.rejected { background: #fee2e2; color: #dc2626; }
+
+/* Details Layout View Cards */
+.profile-card {
+    display: flex;
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    gap: 30px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    align-items: center;
+}
+.profile-avatar img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #e2e8f0;
+}
+.profile-info p { margin-bottom: 10px; }
+.status-update-box { margin-top: 15px; }
+.status-update-box select { padding: 6px; margin-left: 10px; }
+.feedback-msg { margin-left: 15px; font-weight: bold; font-size: 14px; }
+
+/* Global Alerts Notifications System */
+.flash-error {
+    background-color: #fee2e2;
+    color: #dc2626;
+    padding: 12px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+footer {
+    background: #1e293b;
+    color: #94a3b8;
+    text-align: center;
+    padding: 15px;
+    font-size: 14px;
+}

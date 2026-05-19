@@ -1,0 +1,33 @@
+<link rel="stylesheet" href="style.css">
+<section class="details-section">
+    <h2>Student Profile Record</h2>
+    <div class="profile-card">
+        <div class="profile-avatar">
+            <img src="{{ url_for('static', filename='uploads/' + student.image_name) }}" alt="{{ student.name }} Profile Image">
+        </div>
+        <div class="profile-info">
+            <h3>{{ student.name }}</h3>
+            <p><strong>System ID Record:</strong> #{{ student.id }}</p>
+            <p><strong>Email Address:</strong> {{ student.email }}</p>
+            <p><strong>Date of Birth:</strong> {{ student.dob }} (Age: {{ student.age }})</p>
+            <p><strong>Gender Identification:</strong> {{ student.gender }}</p>
+            <p><strong>Enrolled Major:</strong> {{ student.major }}</p>
+            <p><strong>Residential Address:</strong> {{ student.address }}</p>
+            
+            <hr>
+            
+            <!-- Minimal Asynchronous Update Module Form Element -->
+            <div class="status-update-box">
+                <label for="statusSelect"><strong>Administrative Admission Status:</strong></label>
+                <select id="statusSelect" data-student-id="{{ student.id }}">
+                    <option value="Pending" {% if student.admission_status == 'Pending' %}selected{% endif %}>Pending</option>
+                    <option value="Approved" {% if student.admission_status == 'Approved' %}selected{% endif %}>Approved</option>
+                    <option value="Rejected" {% if student.admission_status == 'Rejected' %}selected{% endif %}>Rejected</option>
+                </select>
+                <span id="asyncFeedback" class="feedback-msg"></span>
+            </div>
+        </div>
+    </div>
+</section>
+
+
